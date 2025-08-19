@@ -26,9 +26,27 @@ public class ProductServiceImpl implements ProductService {
         return product.orElse(null);
     }
 
+//    @Override
+//    public List<Product> getAllProducts() {
+//         List<Product> listProduct = productRepository.findAll();
+//       for(Product list : listProduct){
+//           if(list.getName().equals("Gaming Monitor")){
+//               product.setUrl("http://localhost:8080/images/Monitor.jpg");
+//           }
+//       }
+//        return productRepository.findAll();
+//    }
+
     @Override
     public List<Product> getAllProducts() {
-        return productRepository.findAll();
+        List<Product> products = productRepository.findAll();
+        for (Product product : products) {
+            if (product.getName() != null) {
+                String fileName = product.getName().replaceAll(" ", "") + ".jpg";
+                product.setUrl("http://localhost:8081/images/" + fileName);
+            }
+        }
+        return products;
     }
 
     @Override
